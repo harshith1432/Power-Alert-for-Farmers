@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Status Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            width: 70%;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            color: black;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<!-- Shared Header -->
+<header style="background-color: #004d40; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;">
+  <!-- LEFT: Home link -->
+  <nav>
+    <ul style="list-style: none; display: flex; gap: 20px; margin: 0; padding: 0;">
+      <li><a href="{{ url_for('home') }}" style="text-decoration: none; color: white; font-weight: bold;">🏠 Home</a></li>
+    </ul>
+  </nav>
+
+  <!-- CENTER: Brand Title -->
+  <h2 style="color: white; margin: 0 auto; font-family: 'Poppins', sans-serif; position: absolute; left: 50%; transform: translateX(-50%);">⚡ Power Alert</h2>
+</header>
+    <div class="container">
+        <h1>⚡ Power Status Report</h1>
+        <table>
+            <tr>
+                <th>Area</th>
+                <th>Power Status</th>
+                <th>Estimated Restoration Time</th>
+            </tr>
+            {% for report in power_reports %}
+            <tr>
+                <td>{{ report.area }}</td>
+                <td style="color: {{ 'green' if report.status == 'Power On' else 'red' }}">
+                    {{ report.status }}
+                </td>
+                <td>{{ report.expected_time if report.expected_time else '-' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+<!-- Shared Footer -->
+<footer style="background-color: #004d40; color: white; text-align: center; padding: 15px 0; position: relative; bottom: 0; width: 100%; margin-top: 180px;">
+  <p>&copy; 2025 Power Alert System. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

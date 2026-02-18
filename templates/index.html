@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Power Alert System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #004d40;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      color: #ffffff !important;
+      font-weight: bold;
+    }
+
+    .navbar-nav .nav-link {
+      color: #ffffff !important;
+      font-weight: bold;
+    }
+
+.hero {
+  position: relative;
+  background-image: url("{{ url_for('static', filename='images/farmer.png') }}");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 75vh;
+  width: 100%;
+}
+
+.blur-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  padding: 40px;
+  border-radius: 20px;
+  color: white;
+  max-width: 800px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.blur-box h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.blur-box p {
+  font-size: 1.1rem;
+}
+
+
+.section {
+  display: none;
+}
+
+.standard-section {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+
+    .footer {
+      background-color: #004d40;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 60px;
+    }
+
+    .login-button {
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .login-button:hover {
+      background-color: #e68900;
+      color: white;
+    }
+  html {
+    scroll-behavior: smooth;
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <!-- LEFT: Navigation links -->
+<ul class="navbar-nav me-auto d-flex flex-row gap-3">
+  <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+  <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+  <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+
+
+
+    <!-- CENTER: Brand Title -->
+    <div class="mx-auto text-center">
+      <span class="navbar-brand mb-0 h1" style="font-family: 'Poppins', sans-serif;">
+        ⚡ Power Alert
+      </span>
+    </div>
+
+    <!-- RIGHT: Login Buttons -->
+    <div class="ms-auto d-flex gap-2 me-3">
+      <a href="{{ url_for('farmer_login') }}" class="login-button">👨‍🌾 Farmer</a>
+      <a href="{{ url_for('lineman_login') }}" class="login-button">🧰 Lineman</a>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Hero Section -->
+ <div class="hero section" id="home">
+
+    <div class="blur-box">
+      <h1>Welcome to Power Alert</h1>
+      <p>Empowering farmers with real-time power status updates.<br>Stay informed. Stay prepared.</p>
+    </div>
+  </div>
+
+
+  <!-- About Section -->
+  <div class="section standard-section" id="about">
+    <h2 class="text-center">About Power Alert</h2>
+    <p>
+      Power Alert is a web-based solution built to help farmers receive live updates about the power supply in their areas. 
+      Linemen can easily update the power status and restoration time for each region, which will instantly notify the farmers via WhatsApp. 
+      This platform bridges the communication gap and ensures productivity is not affected due to unplanned power outages.
+    </p>
+  </div>
+
+  <!-- Contact Section -->
+<div class="section standard-section" id="contact">
+    <h2 class="text-center">Contact Us</h2>
+    <p>Email: support@poweralert.com</p>
+    <p>Phone: 080-12345678</p>
+    <p>Location: Pandavapura, Mandya, Karnataka - 571427</p>
+    <div class="text-center mt-4 d-flex justify-content-center gap-5 flex-wrap">
+      <div>
+        <img src="{{ url_for('static', filename='images/harshith.png') }}" alt="Harshith" class="rounded-circle shadow" style="width: 140px; height: 140px; object-fit: cover; border: 4px solid #ccc;">
+        <p class="mt-2 fw-bold">Harshith D</p>
+      </div>
+      <!-- Add other team members as needed -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Power Alert System. All rights reserved.</p>
+  </footer>
+
+<script>
+  function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(section => {
+      section.style.display = 'none';
+    });
+    document.getElementById(sectionId).style.display = 'block';
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    showSection('home'); // Show home by default
+    document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const sectionId = this.getAttribute('href').substring(1); // remove the #
+        showSection(sectionId);
+      });
+    });
+  });
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
