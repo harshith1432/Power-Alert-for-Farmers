@@ -1,5 +1,7 @@
 # Power-Alert-for-Farmers
 
+[![CI](https://github.com/harshith1432/Power-Alert-for-Farmers/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Power-Alert-for-Farmers/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 ## Overview
 **Power Alert for Farmers** is a web-based application designed to help farmers stay informed about power supply status in their agricultural areas. It facilitates communication between Linemen (who update power status) and Farmers (who view the status), ensuring better planning for agricultural activities.
 
